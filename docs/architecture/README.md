@@ -33,16 +33,9 @@ Quality goals:
 
 The repository is a set of text files. A developer links a skill directory into the agent's skills directory; the agent reads the `description` at session start and loads the body when a task matches it.
 
-```mermaid
-%%{init: {"flowchart": {"curve": "stepAfter"}, "themeVariables": {"fontFamily": "Helvetica, Arial, sans-serif"}}}%%
-flowchart LR
-    Dev["Developer"] -->|"git clone, ln -s"| Repo["book-skills repository"]
-    Repo -->|"skill directories"| SkillsDir["Agent skills directory (~/.claude/skills)"]
-    SkillsDir -->|"description, then body"| Agent["Coding agent"]
-    Dev -->|"task: write or review code"| Agent
-    Agent -->|"checklist applied"| Code["Developer's code"]
-    Sources["Public sources: publisher pages, tables of contents, C++ Core Guidelines"] -->|"paraphrased into"| Repo
-```
+<img src="../diagrams/context.svg" width="563" alt="System context. Developer to book-skills repository: git clone, ln -s; book-skills repository to Agent skills directory (~/.claude/skills): skill directories; Agent skills directory (~/.claude/skills) to Coding agent: description, then body; Developer to Coding agent: task: write or review code; Coding agent to Developer's code: checklist applied; Public sources: publisher pages, tables of contents, C++ Core Guidelines to book-skills repository: paraphrased into.">
+
+Diagram source: [context.d2](../diagrams/context.d2).
 
 Out of scope: tooling, tests, scripts and any copy of book text.
 
@@ -55,23 +48,9 @@ Out of scope: tooling, tests, scripts and any copy of book text.
 
 ## 5 Building block view
 
-```mermaid
-%%{init: {"flowchart": {"curve": "stepAfter"}, "themeVariables": {"fontFamily": "Helvetica, Arial, sans-serif"}}}%%
-flowchart TB
-    Repo["book-skills"] --> Cpp["C++ skills (5)"]
-    Repo --> Math["math-thinking"]
-    Cpp --> SD["cpp-software-design"]
-    Cpp --> CG["cpp-core-guidelines"]
-    Cpp --> EP["efficient-programs"]
-    Cpp --> CC["cpp-concurrency"]
-    Cpp --> C17["cpp17-features"]
-    SD --> Layout["Sections: Cel, Kiedy użyć, Słownik, Kroki przy pisaniu kodu, Lista kontrolna do review, Pułapki, Źródła"]
-    CG --> Layout
-    EP --> Layout
-    CC --> Layout
-    C17 --> Layout
-    Math --> MathLayout["Sections: Słownik, Kroki, Lista kontrolna, Wzory, Przykład, Źródła"]
-```
+<img src="../diagrams/building-blocks.svg" width="900" alt="Building blocks. book-skills to C++ skills (5); book-skills to math-thinking; C++ skills (5) to cpp-software-design; C++ skills (5) to cpp-core-guidelines; C++ skills (5) to efficient-programs; C++ skills (5) to cpp-concurrency; C++ skills (5) to cpp17-features; cpp-software-design to Sections: Cel, Kiedy użyć, Słownik, Kroki przy pisaniu kodu, Lista kontrolna do review, Pułapki, Źródła; cpp-core-guidelines to Sections: Cel, Kiedy użyć, Słownik, Kroki przy pisaniu kodu, Lista kontrolna do review, Pułapki, Źródła; efficient-programs to Sections: Cel, Kiedy użyć, Słownik, Kroki przy pisaniu kodu, Lista kontrolna do review, Pułapki, Źródła; cpp-concurrency to Sections: Cel, Kiedy użyć, Słownik, Kroki przy pisaniu kodu, Lista kontrolna do review, Pułapki, Źródła; cpp17-features to Sections: Cel, Kiedy użyć, Słownik, Kroki przy pisaniu kodu, Lista kontrolna do review, Pułapki, Źródła; math-thinking to Sections: Słownik, Kroki, Lista kontrolna, Wzory, Przykład, Źródła.">
+
+Diagram source: [building-blocks.d2](../diagrams/building-blocks.d2).
 
 | Building block | File | Lines |
 |---|---|---|
@@ -86,20 +65,9 @@ Each C++ skill also has a glossary table ("Słownik") with a column of forbidden
 
 ## 6 Runtime view
 
-```mermaid
-%%{init: {"sequence": {"rightAngles": true}, "themeVariables": {"fontFamily": "Helvetica, Arial, sans-serif"}}}%%
-sequenceDiagram
-    participant Dev as Developer
-    participant Agent as Coding agent
-    participant Skill as SKILL.md
-    participant Code as Code under work
-    Dev->>Agent: Task, for example "review this C++ diff"
-    Agent->>Skill: Match the task against each description
-    Skill-->>Agent: Body: steps, checklist, pitfalls, sources
-    Agent->>Code: Apply the steps while writing
-    Agent->>Code: Check each checklist item
-    Agent-->>Dev: Findings or code, each tied to a checklist item
-```
+<img src="../diagrams/runtime.svg" width="900" alt="Main scenario. Developer to Coding agent: Task, for example &quot;review this C++ diff&quot;; Coding agent to SKILL.md: Match the task against each description; SKILL.md to Coding agent: Body: steps, checklist, pitfalls, sources; Coding agent to Code under work: Apply the steps while writing; Coding agent to Code under work: Check each checklist item; Coding agent to Developer: Findings or code, each tied to a checklist item.">
+
+Diagram source: [runtime.d2](../diagrams/runtime.d2).
 
 ## 7 Deployment view
 

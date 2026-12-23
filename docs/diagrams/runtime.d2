@@ -1,0 +1,20 @@
+# Main scenario
+# Render: d2 --layout elk --pad 20 runtime.d2 runtime.svg
+shape: sequence_diagram
+classes: {
+  actor: { style: { fill: "#ffffff"; stroke: "#14284b"; stroke-width: 2; font-color: "#14284b"; border-radius: 0; font-size: 30; bold: true } }
+  msg: { style: { stroke: "#14284b"; font-color: "#14284b"; font-size: 28 } }
+  reply: { style: { stroke: "#14284b"; stroke-dash: 5; font-color: "#14284b"; font-size: 28 } }
+  frame: { style: { fill: "#f4f6fa"; stroke: "#14284b"; font-color: "#14284b"; font-size: 28; border-radius: 0; bold: true; stroke-width: 1 } }
+}
+
+dev: "Developer" { class: actor }
+agent: "Coding agent" { class: actor }
+skill: "SKILL.md" { class: actor }
+code: "Code under work" { class: actor }
+dev -> agent: "Task, for example \"review\nthis C++ diff\"" { class: msg }
+agent -> skill: "Match the task against\neach description" { class: msg }
+skill -> agent: "Body: steps, checklist,\npitfalls, sources" { class: reply }
+agent -> code: "Apply the steps while\nwriting" { class: msg }
+agent -> code: "Check each checklist item" { class: msg }
+agent -> dev: "Findings or code, each\ntied to a checklist item" { class: reply }
